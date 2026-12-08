@@ -5,7 +5,7 @@ version = "0.1.0"
 schema_version = 1
 authors = ["The xlang authors <https://github.com/hasirciogluhq>"]
 repository = "https://github.com/hasirciogluhq/xl-zed"
-keywords = ["xlang", "xlc", "llvm", "systems"]
+keywords = ["xlang", "xlc", "systems", "self-hosted"]
 
 [grammars.xlang]
 repository = "https://github.com/hasirciogluhq/xl-zed"

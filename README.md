@@ -1,7 +1,7 @@
 # xl-zed
 
-The [Zed](https://zed.dev) extension for **xlang**, a low-level, LLVM-based
-systems programming language. It is the `xl-zed/` submodule of
+The [Zed](https://zed.dev) extension for **xlang**, a low-level systems
+programming language with a self-hosted native compiler. It is the `xl-zed/` submodule of
 [hasirciogluhq/xlang](https://github.com/hasirciogluhq/xlang); the language
 documentation lives in [xlang-docs](https://hasirciogluhq.github.io/xlang-docs/).
 

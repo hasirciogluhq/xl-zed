@@ -1,0 +1,188 @@
+================================================================================
+Condition brace opens the body, not a struct literal
+================================================================================
+
+fn f() {
+    if x { }
+    if (T { a: 1 }).a == 2 { y() }
+    while a < b { }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (if_statement
+        (identifier)
+        (block))
+      (if_statement
+        (binary_expression
+          (field_expression
+            (parenthesized_expression
+              (struct_expression
+                (identifier)
+                (field_initializers
+                  (field_initializer
+                    (identifier)
+                    (integer)))))
+            (field_identifier))
+          (integer))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments)))))
+      (while_statement
+        (binary_expression
+          (identifier)
+          (identifier))
+        (block)))))
+
+================================================================================
+For forms
+================================================================================
+
+fn f() {
+    outer: for i in 0..=n { break outer }
+    for x, i in xs { continue }
+    for local i = 0; i < n; i++ { }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (labeled_statement
+        (label
+          (identifier))
+        (for_statement
+          (identifier)
+          (range
+            (integer)
+            (identifier))
+          (block
+            (break_statement
+              (label
+                (identifier))))))
+      (for_statement
+        (identifier)
+        (identifier)
+        (identifier)
+        (block
+          (continue_statement)))
+      (for_statement
+        (local_statement
+          (identifier)
+          (integer))
+        (binary_expression
+          (identifier)
+          (identifier))
+        (update_statement
+          (identifier))
+        (block)))))
+
+================================================================================
+Switch with payload patterns
+================================================================================
+
+fn f() {
+    switch v { case E.A(x), E.B { } default { } }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (switch_statement
+        (identifier)
+        (switch_case
+          (call_expression
+            (field_expression
+              (identifier)
+              (field_identifier))
+            (arguments
+              (identifier)))
+          (field_expression
+            (identifier)
+            (field_identifier))
+          (block))
+        (switch_default
+          (block))))))
+
+================================================================================
+Newline ends a statement
+================================================================================
+
+fn f() {
+    return
+    a
+    b(1)
+    x = a // c
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (return_statement)
+      (expression_statement
+        (identifier))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (integer))))
+      (assignment_statement
+        (identifier)
+        (identifier))
+      (comment))))
+
+================================================================================
+Try, defer and do
+================================================================================
+
+fn f() {
+    try { a() } catch e { }
+    do { } while a
+    defer a()
+    a?
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (try_statement
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments))))
+        (identifier)
+        (block))
+      (do_statement
+        (block)
+        (identifier))
+      (defer_statement
+        (expression_statement
+          (call_expression
+            (identifier)
+            (arguments))))
+      (expression_statement
+        (try_expression
+          (identifier))))))

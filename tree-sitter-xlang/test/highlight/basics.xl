@@ -1,0 +1,25 @@
+import "std/io"
+// <- keyword
+//      ^ string
+
+struct Point { x: i32 }
+// <- keyword
+//     ^ type
+//             ^ property
+//                ^ type.builtin
+
+fn area(p: *Point) -> i32 {
+// <- keyword
+// ^ function
+//      ^ variable.parameter
+    local n = 42
+//  ^ keyword
+//            ^ number
+    if p.x > n { return helper(n) }
+//  ^ keyword
+//       ^ property
+//               ^ keyword
+//                      ^ function
+    return true ? 1 : 0
+//         ^ boolean
+}

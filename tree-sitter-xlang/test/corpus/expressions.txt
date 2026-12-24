@@ -1,0 +1,272 @@
+================================================================================
+Postfix try and ternary
+================================================================================
+
+fn f() {
+    local x = c ? -1 : 1
+    local y = f()? - 1
+    local z = f()? * g(a ? b : c)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (local_statement
+        (identifier)
+        (ternary_expression
+          (identifier)
+          (unary_expression
+            (integer))
+          (integer)))
+      (local_statement
+        (identifier)
+        (binary_expression
+          (try_expression
+            (call_expression
+              (identifier)
+              (arguments)))
+          (integer)))
+      (local_statement
+        (identifier)
+        (binary_expression
+          (try_expression
+            (call_expression
+              (identifier)
+              (arguments)))
+          (call_expression
+            (identifier)
+            (arguments
+              (ternary_expression
+                (identifier)
+                (identifier)
+                (identifier)))))))))
+
+================================================================================
+Generic arguments and comparisons
+================================================================================
+
+fn f() {
+    foo(a < b, c > (d))
+    foo(a<b>(d))
+    local s = Vec<Vec<i32>> { }
+    local w = x as Idx < n
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (call_expression
+              (generic_expression
+                (identifier)
+                (type_arguments
+                  (type_identifier)
+                  (type_identifier)))
+              (arguments
+                (identifier))))))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (call_expression
+              (generic_expression
+                (identifier)
+                (type_arguments
+                  (type_identifier)))
+              (arguments
+                (identifier))))))
+      (local_statement
+        (identifier)
+        (struct_expression
+          (generic_expression
+            (identifier)
+            (type_arguments
+              (generic_type
+                (type_identifier)
+                (type_arguments
+                  (primitive_type)))))
+          (field_initializers)))
+      (local_statement
+        (identifier)
+        (binary_expression
+          (cast_expression
+            (identifier)
+            (type_identifier))
+          (identifier))))))
+
+================================================================================
+Struct literals
+================================================================================
+
+fn f() {
+    local t = T { a: 1, b: Vec<i32>()
+        c: 2 }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (local_statement
+        (identifier)
+        (struct_expression
+          (identifier)
+          (field_initializers
+            (field_initializer
+              (identifier)
+              (integer))
+            (field_initializer
+              (identifier)
+              (call_expression
+                (generic_expression
+                  (identifier)
+                  (type_arguments
+                    (primitive_type)))
+                (arguments)))
+            (field_initializer
+              (identifier)
+              (integer))))))))
+
+================================================================================
+Closures
+================================================================================
+
+fn f() {
+    local f = move |a: i32, b| a + b
+    local move = 3
+    xs.each(|| { a() })
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (local_statement
+        (identifier)
+        (closure_expression
+          (closure_parameters
+            (closure_parameter
+              (identifier)
+              (primitive_type))
+            (closure_parameter
+              (identifier)))
+          (binary_expression
+            (identifier)
+            (identifier))))
+      (local_statement
+        (identifier)
+        (integer))
+      (expression_statement
+        (call_expression
+          (field_expression
+            (identifier)
+            (field_identifier))
+          (arguments
+            (closure_expression
+              (block
+                (expression_statement
+                  (call_expression
+                    (identifier)
+                    (arguments)))))))))))
+
+================================================================================
+Slices, tuples and new
+================================================================================
+
+fn f() {
+    t.0.1 += 1.5e3
+    a[1..]
+    a[..n + 1]
+    new(p) T { a: 1 }
+    new Vec<*T>(1, ..rest)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (assignment_statement
+        (field_expression
+          (field_expression
+            (identifier)
+            (tuple_index))
+          (tuple_index))
+        (float))
+      (expression_statement
+        (slice_expression
+          (identifier)
+          (integer)))
+      (expression_statement
+        (slice_expression
+          (identifier)
+          (binary_expression
+            (identifier)
+            (integer))))
+      (expression_statement
+        (new_expression
+          (identifier)
+          (type_identifier)
+          (field_initializers
+            (field_initializer
+              (identifier)
+              (integer)))))
+      (expression_statement
+        (new_expression
+          (generic_type
+            (type_identifier)
+            (type_arguments
+              (pointer_type
+                (type_identifier))))
+          (arguments
+            (integer)
+            (spread_argument
+              (identifier))))))))
+
+================================================================================
+Macro call
+================================================================================
+
+fn f() {
+    assert!(a == "x\n", |x| x, [1; 2])
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (macro_invocation
+          (identifier)
+          (token_tree
+            (identifier)
+            (string
+              (string_content)
+              (escape_sequence))
+            (identifier)
+            (identifier)
+            (token_tree
+              (integer)
+              (integer))))))))

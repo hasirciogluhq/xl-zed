@@ -1,15 +1,15 @@
 name = "xlang"
 grammar = "xlang"
 path_suffixes = ["xl"]
-line_comments = ["// "]
-block_comment = ["/* ", " */"]
+line_comments = ["// ", "/// "]
 autoclose_before = ";:.,=}])>"
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = "<", end = ">", close = false, newline = true, not_in = ["string", "comment"] },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+    { start = "b'", end = "'", close = true, newline = false, not_in = ["string", "comment"] },
+]
 tab_size = 4
 hard_tabs = false
-
-[brackets]
-start = "([{"
-end = ")]}"
-
-[word_characters]
-characters = ["_"]

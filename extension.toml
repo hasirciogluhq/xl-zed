@@ -1,19 +1,15 @@
 id = "xlang"
 name = "xlang"
-description = "xlang language support for Zed: syntax highlighting, brackets, comments and the xl toolchain integration."
+description = "xlang language support: highlighting, outline, diagnostics, formatting and run, build and test tasks."
 version = "0.1.0"
 schema_version = 1
 authors = ["The xlang authors <https://github.com/hasirciogluhq>"]
 repository = "https://github.com/hasirciogluhq/xl-zed"
 keywords = ["xlang", "xlc", "systems", "self-hosted"]
 
+# The grammar lives in this repository. Zed clones it at `rev` and compiles `path`, so a change to
+# `tree-sitter-xlang/` takes effect only when `rev` names a pushed commit that has it (CONTRIBUTING.md).
 [grammars.xlang]
 repository = "https://github.com/hasirciogluhq/xl-zed"
-rev = "main"
-path = "languages/xlang/xlang.tmLanguage.json"
-
-[language_servers.xlang-lsp]
-name = "xlang LSP"
-
-[language_servers.xlang-lsp.languages]
-languages = ["xlang"]
+rev = "32823dc5b43a6678bbd5c639587bf8fe82996f12"
+path = "tree-sitter-xlang"

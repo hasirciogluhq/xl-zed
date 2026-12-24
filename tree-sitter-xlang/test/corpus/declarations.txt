@@ -1,0 +1,308 @@
+================================================================================
+Struct with attributes, bounds and semicolon-free fields
+================================================================================
+
+/// Doc.
+@repr(c) @align(8)
+export struct Box<T: Eq + Show<T>, U> { a: *T, b: []mut U
+    c: [i32; N + 1] }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (doc_comment)
+  (attribute
+    (identifier)
+    (attribute_arguments
+      (identifier)))
+  (attribute
+    (identifier)
+    (attribute_arguments
+      (integer)))
+  (modifier)
+  (struct_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)
+        (type_identifier)
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier))))
+      (type_parameter
+        (identifier)))
+    (struct_body
+      (field_declaration
+        (identifier)
+        (pointer_type
+          (type_identifier)))
+      (field_declaration
+        (identifier)
+        (slice_type
+          (type_identifier)))
+      (field_declaration
+        (identifier)
+        (array_type
+          (primitive_type)
+          (binary_expression
+            (identifier)
+            (integer)))))))
+
+================================================================================
+Class with base, methods and operators
+================================================================================
+
+class A<T> : base.B {
+    invariant: i32
+    fn delete(self) -> i32 { return self.x }
+    fn []=(i: usize, v: T) { }
+    fn <(o: *T) -> bool { return a < b && c > d }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)))
+    (qualified_type
+      (identifier)
+      (type_identifier))
+    (class_body
+      (field_declaration
+        (identifier)
+        (primitive_type))
+      (method_declaration
+        (identifier)
+        (parameters
+          (self_parameter
+            (self)))
+        (primitive_type)
+        (block
+          (return_statement
+            (field_expression
+              (self)
+              (field_identifier)))))
+      (method_declaration
+        (operator_name)
+        (parameters
+          (parameter
+            (identifier)
+            (primitive_type))
+          (parameter
+            (identifier)
+            (type_identifier)))
+        (block))
+      (method_declaration
+        (operator_name)
+        (parameters
+          (parameter
+            (identifier)
+            (pointer_type
+              (type_identifier))))
+        (primitive_type)
+        (block
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (identifier))
+              (binary_expression
+                (identifier)
+                (identifier)))))))))
+
+================================================================================
+Interface methods have no body
+================================================================================
+
+interface I { fn a(self) -> i32
+    fn b(self)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (interface_declaration
+    (identifier)
+    (method_list
+      (method_declaration
+        (identifier)
+        (parameters
+          (self_parameter
+            (self)))
+        (primitive_type))
+      (method_declaration
+        (identifier)
+        (parameters
+          (self_parameter
+            (self)))))))
+
+================================================================================
+Contracts on their own lines
+================================================================================
+
+fn f(x: i32) -> i32
+    requires x > 0
+    // why
+    ensures old(x) < 3
+{
+    return x
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (contract_clause
+      (binary_expression
+        (identifier)
+        (integer)))
+    (comment)
+    (contract_clause
+      (binary_expression
+        (call_expression
+          (identifier)
+          (arguments
+            (identifier)))
+        (integer)))
+    (block
+      (return_statement
+        (identifier)))))
+
+================================================================================
+Imports and exports
+================================================================================
+
+import "std/io"
+import x from "m"
+from "m" import a, b
+export * from "windows"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    (string
+      (string_content)))
+  (import_declaration
+    (import_name
+      (identifier))
+    (string
+      (string_content)))
+  (import_declaration
+    (string
+      (string_content))
+    (import_name
+      (identifier))
+    (import_name
+      (identifier)))
+  (export_from
+    (string
+      (string_content))))
+
+================================================================================
+Conditional compilation
+================================================================================
+
+#if defined(test) && os == "windows" // note
+import "a"
+#elif arch == "x86"
+#else
+import "b"
+#endif
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (binary_expression
+      (call_expression
+        (identifier)
+        (identifier))
+      (binary_expression
+        (identifier)
+        (string
+          (string_content)))))
+  (comment)
+  (import_declaration
+    (string
+      (string_content)))
+  (directive
+    (binary_expression
+      (identifier)
+      (string
+        (string_content))))
+  (directive)
+  (import_declaration
+    (string
+      (string_content)))
+  (directive))
+
+================================================================================
+Extern function and entry
+================================================================================
+
+declare fn g(x: i32) -> i32
+@entry fn main() { }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (modifier)
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type))
+  (attribute
+    (identifier))
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block)))
+
+================================================================================
+Enum with payloads
+================================================================================
+
+enum E<T> { A, B(T), C(i32, i32) }
+enum N: u8 { X = 1, Y }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (enum_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)))
+    (enum_body
+      (enum_member
+        (identifier))
+      (enum_member
+        (identifier)
+        (type_identifier))
+      (enum_member
+        (identifier)
+        (primitive_type)
+        (primitive_type))))
+  (enum_declaration
+    (identifier)
+    (primitive_type)
+    (enum_body
+      (enum_member
+        (identifier)
+        (integer))
+      (enum_member
+        (identifier)))))

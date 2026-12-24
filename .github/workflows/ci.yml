@@ -1,0 +1,66 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TREE_SITTER_VERSION: 0.27.3
+  # Zed's packager for its extension registry, by the commit of zed-industries/zed it was built from.
+  ZED_EXTENSION_CLI: 9ee3c503a4bbbc6b4a0f8a789acca4871d773223
+
+jobs:
+  extension:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-wasip2 && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo test
+      - run: cargo clippy --target wasm32-wasip2 -- -D warnings
+
+  grammar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npm install --global "tree-sitter-cli@$TREE_SITTER_VERSION"
+      - run: scripts/grammar.sh test
+      - name: extension.toml pins the grammar of this tree
+        run: |
+          rev=$(sed -n 's/^rev = "\(.*\)"$/\1/p' extension.toml)
+          git diff --exit-code --stat "$rev" HEAD -- tree-sitter-xlang/src
+      - uses: actions/checkout@v4
+        with:
+          repository: hasirciogluhq/xl-std
+          path: sources/xl-std
+      - uses: actions/checkout@v4
+        with:
+          repository: hasirciogluhq/xlc
+          path: sources/xlc
+      - name: Parse the stdlib and the compiler
+        run: scripts/grammar.sh parse sources/xl-std sources/xlc
+
+  # Compiles the extension and the pinned grammar to WebAssembly and checks the manifest and the queries, as Zed does.
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target wasm32-wasip2 && rustup default stable
+      - name: Package with zed-extension
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/zed-extension" "https://zed-extension-cli.nyc3.digitaloceanspaces.com/$ZED_EXTENSION_CLI/x86_64-unknown-linux-gnu/zed-extension"
+          chmod +x "$RUNNER_TEMP/zed-extension"
+          mkdir -p "$RUNNER_TEMP/scratch" "$RUNNER_TEMP/out"
+          "$RUNNER_TEMP/zed-extension" --source-dir . --scratch-dir "$RUNNER_TEMP/scratch" --output-dir "$RUNNER_TEMP/out"
+          ls -l "$RUNNER_TEMP/out"

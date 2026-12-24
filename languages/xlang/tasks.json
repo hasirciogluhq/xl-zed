@@ -1,0 +1,18 @@
+[
+  {
+    "label": "xl run $ZED_FILENAME",
+    "command": "xl",
+    "args": ["run", "$ZED_FILE"],
+    "tags": ["xl-main"]
+  },
+  {
+    "label": "xl test $ZED_CUSTOM_name",
+    "command": "xl",
+    "args": ["test", "--", "$ZED_CUSTOM_name"],
+    "tags": ["xl-test"]
+  },
+  { "label": "xl test", "command": "xl", "args": ["test"] },
+  { "label": "xl test $ZED_FILENAME", "command": "xl", "args": ["test", "$ZED_FILE"] },
+  { "label": "xl build", "command": "xl", "args": ["build"] },
+  { "label": "xl check", "command": "xl", "args": ["check"] }
+]

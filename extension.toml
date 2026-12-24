@@ -13,3 +13,7 @@ keywords = ["xlang", "xlc", "systems", "self-hosted"]
 repository = "https://github.com/hasirciogluhq/xl-zed"
 rev = "32823dc5b43a6678bbd5c639587bf8fe82996f12"
 path = "tree-sitter-xlang"
+
+[language_servers.xl-lsp]
+name = "xl-lsp"
+languages = ["xlang"]

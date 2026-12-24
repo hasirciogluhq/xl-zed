@@ -46,6 +46,10 @@ cargo build      # compile it to target/
 
 Zed compiles a dev extension itself; a local `cargo build` is only a check.
 
+## Releases
+
+Releases are made by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/) on `main` (`feat: ...`, `fix: ...`). It keeps a release pull request open; merging it writes `CHANGELOG.md`, tags the merge commit and creates the GitHub release. The version in `extension.toml` and `Cargo.toml` is set in the same step.
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).

@@ -14,6 +14,8 @@ and references nothing of that repository's tree.
 
 ## Rules
 
+- Commits are [Conventional Commits](https://www.conventionalcommits.org/); release-please
+  sets the versions and `CHANGELOG.md` from them.
 - Repo content is English (code, comments, docs, commits).
 - The grammar (`languages/xlang/xlang.tmLanguage.json`) and the language config
   (`languages/xlang/config.toml`) stay in step with the language: a new keyword,

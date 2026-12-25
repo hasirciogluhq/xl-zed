@@ -36,6 +36,34 @@ Merge such a pull request with a **merge commit**: a squash or a rebase gives th
 and `rev` then names a commit that `main` does not have. CI checks that `rev` has the grammar of the
 tree.
 
+## Publishing
+
+Zed's registry is the repository [zed-industries/extensions](https://github.com/zed-industries/extensions). Its
+[AI policy](https://github.com/zed-industries/extensions/blob/main/AI_POLICY.md) wants a person to open the pull request, to write its
+text and to answer the reviewers, and the
+[prerequisites](https://zed.dev/docs/extensions/publishing/prerequisites) want the extension tried in Zed at the submitted commit.
+
+1. Install this directory as a dev extension at the release tag and try it: highlighting, an error on save, formatting, a run button.
+2. Fork `zed-industries/extensions` to a personal account and, in a clone of the fork:
+
+   ```sh
+   git checkout -b add-xlang
+   git submodule add https://github.com/hasirciogluhq/xl-zed.git extensions/xlang
+   git -C extensions/xlang checkout main     # a commit on a branch, with the version below in extension.toml
+   ```
+
+3. Add to `extensions.toml`, then run `pnpm install && pnpm sort-extensions`:
+
+   ```toml
+   [xlang]
+   submodule = "extensions/xlang"
+   version = "0.1.0"
+   ```
+
+4. Commit, push and open the pull request.
+
+Every later version is another pull request there that moves the submodule and the `version`.
+
 ## Rules
 
 - Commits are [Conventional Commits](https://www.conventionalcommits.org/); release-please

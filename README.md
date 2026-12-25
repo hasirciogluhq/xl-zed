@@ -49,6 +49,14 @@ The extension starts the first of these:
 The server runs in the shell environment of the project; `XL` and `XLC` name another `xl` or
 compiler.
 
+## Why there is Rust here
+
+Zed runs the code of an extension as a WebAssembly component and builds it itself: its packager runs `cargo build --target
+wasm32-wasip2` on the extension and takes no module that was built before
+([extension_builder.rs](https://github.com/zed-industries/zed/blob/main/crates/extension/src/extension_builder.rs)). `xlc` also has
+no WebAssembly target yet. So `src/lib.rs` does only what must happen before a server runs: find or download `xl-lsp` and start it.
+Everything the editor knows about a program comes from `xl-lsp`, which is written in xlang.
+
 ## Layout
 
 | Path | Content |

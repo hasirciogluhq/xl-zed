@@ -13,7 +13,7 @@
 - The directory must not be named `grammars/`: Zed writes its clone there.
 
 ## The language server
-- `src/lib.rs` only finds, downloads and starts `xl-lsp`. The id `xl-lsp` in `extension.toml` is the key users write under `lsp` in their settings.
+- `src/lib.rs` only finds, downloads and starts `xl-lsp`. Zed builds an extension from Rust only (README.md, "Why there is Rust here"), so keep it that small. The id `xl-lsp` in `extension.toml` is the key users write under `lsp` in their settings.
 - The names of the release archives come from `scripts/dist.sh` of xl-lsp.
 - A new editor feature belongs in xl-lsp, not here.
 
